@@ -26,19 +26,22 @@ public class SubmissaoService {
     private final AtividadeService atividades;
     private final HistoricoStatusRepository historicos;
     private final ApplicationEventPublisher eventPublisher;
+    private final FilaSubmissaoService fila;
 
     public SubmissaoService(
             SubmissaoRepository repo,
             EstudanteService estudantes,
             AtividadeService atividades,
             HistoricoStatusRepository historicos,
-            ApplicationEventPublisher eventPublisher) {
+            ApplicationEventPublisher eventPublisher,
+            FilaSubmissaoService fila) {
 
         this.repo = repo;
         this.estudantes = estudantes;
         this.atividades = atividades;
         this.historicos = historicos;
         this.eventPublisher = eventPublisher;
+        this.fila = fila;
     }
 
     @Transactional
@@ -107,6 +110,18 @@ public class SubmissaoService {
         );
 
         return salva;
+    }
+
+
+    /** Reprocessa a mesma submissão; não cria versão nem altera o código-fonte. */
+    public Submissao reprocessar(Long id) {
+        Submissao submissao = buscar(id);
+        if (submissao.status != StatusSubmissao.FALHA) {
+            throw new IllegalStateException("Somente submissões com status Falha podem ser reprocessadas.");
+        }
+        // A transição FALHA -> EM_FILA é persistida antes de o worker receber o ID.
+        fila.enfileirar(submissao.id);
+        return buscar(id);
     }
 
     @Transactional(readOnly = true)

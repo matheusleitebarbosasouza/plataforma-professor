@@ -1,4 +1,3 @@
-
 package plataforma.entidades;
 
 import jakarta.persistence.*;
@@ -17,7 +16,7 @@ public class ResultadoLLM {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "llm_id")
-    public LLM llm;
+    public Llm llm;
 
     @Column(nullable = false)
     public Double nota;

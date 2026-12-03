@@ -52,6 +52,8 @@ public class StatusSubmissaoService {
                 novoStatus == StatusSubmissao.CONCLUIDA
                 || novoStatus == StatusSubmissao.FALHA;
 
+            case FALHA -> novoStatus == StatusSubmissao.EM_FILA;
+
             default -> false;
         };
 

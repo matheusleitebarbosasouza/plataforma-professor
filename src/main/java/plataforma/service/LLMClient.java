@@ -1,14 +1,9 @@
 
-
 package plataforma.service;
 
 import plataforma.dto.ResultadoAnaliseLLM;
-import plataforma.entidades.LLM;
+import plataforma.entidades.Llm;
 
 public interface LLMClient {
-
-    ResultadoAnaliseLLM analisar(
-            LLM llm,
-            String prompt
-    );
+    ResultadoAnaliseLLM analisar(Llm llm, String prompt);
 }
