@@ -34,13 +34,21 @@ public class Atividade {
     @JoinColumn(name = "problema_id", nullable = false)
     public Problema problema;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "estrategia_id", nullable = false)
-    public EstrategiaAvaliacao estrategia;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "llm_id", nullable = false)
-    public Llm llmPadrao;
+    @ManyToMany
+    @JoinTable(
+        name = "atividade_estrategia",
+        joinColumns = @JoinColumn(name = "atividade_id"),
+        inverseJoinColumns = @JoinColumn(name = "estrategia_id")
+    )
+    public Set<EstrategiaAvaliacao> estrategias = new HashSet<>();
+    
+    @ManyToMany
+    @JoinTable(
+        name = "atividade_llms_adicionais",
+        joinColumns = @JoinColumn(name = "atividade_id"),
+        inverseJoinColumns = @JoinColumn(name = "llm_id")
+    )
+    public Set<LLM> llmsAdicionais = new HashSet<>();
 
     @ManyToMany
     @JoinTable(name = "atividade_participante",

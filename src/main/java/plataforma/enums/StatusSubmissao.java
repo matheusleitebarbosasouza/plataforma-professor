@@ -2,5 +2,8 @@ package plataforma.enums;
 
 public enum StatusSubmissao {
     SUBMETIDA,
-    AVALIADA
+    EM_FILA,
+    PROCESSANDO,
+    CONCLUIDA,
+    FALHA
 }

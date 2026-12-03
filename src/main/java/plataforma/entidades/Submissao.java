@@ -12,12 +12,15 @@ public class Submissao {
     public Long id;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "estudante_id", nullable = false)
+    @JoinColumn(name = "estudante_id")
     public Estudante estudante;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "atividade_id", nullable = false)
+    @JoinColumn(name = "atividade_id")
     public Atividade atividade;
+
+    @Column(nullable = false)
+    public LocalDateTime dataHora;
 
     @Column(nullable = false, columnDefinition = "TEXT")
     public String codigoFonte;
@@ -25,10 +28,7 @@ public class Submissao {
     @Column(nullable = false)
     public Integer versao;
 
-    @Column(nullable = false)
-    public LocalDateTime dataHora;
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    public StatusSubmissao status;
+    public StatusSubmissao status = StatusSubmissao.SUBMETIDA;
 }

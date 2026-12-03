@@ -1,8 +1,11 @@
-package plataforma.controler;
+
+package plataforma.controller;
 
 import plataforma.dto.*;
 import plataforma.entidades.Submissao;
+import plataforma.enums.StatusSubmissao;
 import plataforma.service.SubmissaoService;
+import plataforma.service.StatusSubmissaoService;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -16,11 +19,17 @@ import java.util.List;
 public class SubmissaoController {
 
     private final SubmissaoService service;
+    private final StatusSubmissaoService statusService;
 
-    public SubmissaoController(SubmissaoService service) {
+    public SubmissaoController(
+            SubmissaoService service,
+            StatusSubmissaoService statusService) {
+
         this.service = service;
+        this.statusService = statusService;
     }
 
+    //  - Criar submissão
     @PostMapping
     public ResponseEntity<SubmissaoResponse> criar(
             @RequestBody @Valid SubmissaoRequest request) {
@@ -32,6 +41,7 @@ public class SubmissaoController {
                 .body(SubmissaoResponse.from(submissao));
     }
 
+    //  - Listar versões
     @GetMapping("/estudante/{estudanteId}/atividade/{atividadeId}")
     public ResponseEntity<List<SubmissaoResponse>> listarVersoes(
             @PathVariable Long estudanteId,
@@ -45,5 +55,28 @@ public class SubmissaoController {
 
         return ResponseEntity.ok(respostas);
     }
-}
 
+    //  - Consultar estado atual
+    @GetMapping("/{id}/status")
+    public ResponseEntity<StatusSubmissao> consultarStatus(
+            @PathVariable Long id) {
+
+        Submissao submissao = service.buscar(id);
+
+        return ResponseEntity.ok(submissao.status);
+    }
+
+    //  - Consultar histórico de estados
+    @GetMapping("/{id}/historico")
+    public ResponseEntity<List<HistoricoStatusResponse>> consultarHistorico(
+            @PathVariable Long id) {
+
+        List<HistoricoStatusResponse> respostas =
+                statusService.listarHistorico(id)
+                    .stream()
+                    .map(HistoricoStatusResponse::from)
+                    .toList();
+
+        return ResponseEntity.ok(respostas);
+    }
+}

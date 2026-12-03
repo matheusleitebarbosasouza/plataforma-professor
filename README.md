@@ -5,7 +5,7 @@ Projeto desenvolvido em Java com Spring Boot para implementar as histórias de u
 
 ## Grupo 
 
-Arthur Rodrigues 
+Arthur Rodrigues - 123210353
 
 Matheus Leite Barbosa Souza - 123210878
 ## Funcionalidades
