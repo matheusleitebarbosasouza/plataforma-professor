@@ -1,22 +1,12 @@
 package plataforma.entidades;
 
-import plataforma.enums.StatusSubmissao;
 import jakarta.persistence.*;
+import plataforma.enums.StatusSubmissao;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(
-    name = "submissoes",
-    uniqueConstraints = @UniqueConstraint(
-        columnNames = {
-            "estudante_id",
-            "atividade_id",
-            "versao"
-        }
-    )
-)
+@Table(name = "submissoes")
 public class Submissao {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
