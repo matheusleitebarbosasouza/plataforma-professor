@@ -1,4 +1,13 @@
+
 package plataforma.repositorio;
+
 import plataforma.entidades.Professor;
 import org.springframework.data.jpa.repository.JpaRepository;
-public interface ProfessorRepository extends JpaRepository<Professor,Long> {  }
+
+import java.util.Optional;
+
+public interface ProfessorRepository
+        extends JpaRepository<Professor, Long> {
+
+    Optional<Professor> findByEmailIgnoreCase(String email);
+}
