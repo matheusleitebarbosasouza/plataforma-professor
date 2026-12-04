@@ -56,4 +56,8 @@ public class Atividade {
         inverseJoinColumns = @JoinColumn(name = "estudante_id"),
         uniqueConstraints = @UniqueConstraint(columnNames = {"atividade_id", "estudante_id"}))
     public Set<Estudante> participantes = new HashSet<>();
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    public StatusAtividade status = StatusAtividade.ABERTA;
 }
