@@ -1,48 +1,41 @@
 
-
 package plataforma.repositorio;
 
 import plataforma.entidades.Submissao;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface SubmissaoRepository
-        extends JpaRepository<Submissao, Long> {
+        extends JpaRepository<Submissao, Long>,
+                JpaSpecificationExecutor<Submissao> {
 
-    // US8 - Encontrar a última versão
+    
     Optional<Submissao>
         findFirstByEstudanteIdAndAtividadeIdOrderByVersaoDesc(
-            Long estudanteId,
-            Long atividadeId
+            Long estudanteId, Long atividadeId
         );
 
-    // US8 - Listar versões de uma atividade
     List<Submissao>
         findByEstudanteIdAndAtividadeIdOrderByVersaoDesc(
-            Long estudanteId,
-            Long atividadeId
+            Long estudanteId, Long atividadeId
         );
 
     
-    @EntityGraph(attributePaths = {
-        "atividade",
-        "atividade.turma"
-    })
     List<Submissao> findByEstudanteIdOrderByDataHoraDesc(
         Long estudanteId
     );
 
-    
-    @EntityGraph(attributePaths = {
-        "atividade",
-        "atividade.turma"
-    })
     Optional<Submissao> findByIdAndEstudanteId(
-        Long id,
-        Long estudanteId
+        Long id, Long estudanteId
+    );
+
+    
+    Optional<Submissao> findByIdAndAtividadeId(
+        Long id, Long atividadeId
     );
 }
+
