@@ -9,7 +9,11 @@ import java.util.Optional;
 public interface AvaliacaoRepository
         extends JpaRepository<Avaliacao, Long> {
 
-    Optional<Avaliacao> findBySubmissaoId(Long submissaoId);
+    
+        Optional<Avaliacao> findBySubmissaoId(Long submissaoId);
+        
+        List<Avaliacao> findBySubmissaoIdIn(
+            List<Long> submissaoIds
+        );
 
-    boolean existsBySubmissaoId(Long submissaoId);
 }
