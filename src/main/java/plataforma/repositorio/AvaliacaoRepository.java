@@ -17,5 +17,6 @@ public interface AvaliacaoRepository
         List<Avaliacao> findBySubmissaoIdIn(
             List<Long> submissaoIds
         );
+        
 
 }
