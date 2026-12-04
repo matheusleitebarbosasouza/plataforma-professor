@@ -41,7 +41,7 @@ public class SubmissaoController {
                 .body(SubmissaoResponse.from(submissao));
     }
 
-    //  - Listar versões
+    
     @GetMapping("/estudante/{estudanteId}/atividade/{atividadeId}")
     public ResponseEntity<List<SubmissaoResponse>> listarVersoes(
             @PathVariable Long estudanteId,
@@ -56,7 +56,7 @@ public class SubmissaoController {
         return ResponseEntity.ok(respostas);
     }
 
-    //  - Consultar estado atual
+    
     @GetMapping("/{id}/status")
     public ResponseEntity<StatusSubmissao> consultarStatus(
             @PathVariable Long id) {
@@ -66,7 +66,7 @@ public class SubmissaoController {
         return ResponseEntity.ok(submissao.status);
     }
 
-    //  - Consultar histórico de estados
+    
     @GetMapping("/{id}/historico")
     public ResponseEntity<List<HistoricoStatusResponse>> consultarHistorico(
             @PathVariable Long id) {
