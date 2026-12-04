@@ -37,5 +37,9 @@ public interface SubmissaoRepository
     Optional<Submissao> findByIdAndAtividadeId(
         Long id, Long atividadeId
     );
+
+        List<Submissao> findByAtividadeIdOrderByDataHoraDesc(
+            Long atividadeId
+);
 }
 
