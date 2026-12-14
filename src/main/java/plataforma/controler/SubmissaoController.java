@@ -1,5 +1,5 @@
 
-package plataforma.controller;
+package plataforma.controler;
 
 import plataforma.dto.*;
 import plataforma.entidades.Submissao;
@@ -57,6 +57,15 @@ public class SubmissaoController {
     }
 
     
+
+    // US12 - Reprocessar a mesma submissão quando seu status for FALHA.
+    @PostMapping("/{id}/reprocessar")
+    public ResponseEntity<SubmissaoResponse> reprocessar(@PathVariable Long id) {
+        Submissao submissao = service.reprocessar(id);
+        return ResponseEntity.accepted().body(SubmissaoResponse.from(submissao));
+    }
+
+    //  - Consultar estado atual
     @GetMapping("/{id}/status")
     public ResponseEntity<StatusSubmissao> consultarStatus(
             @PathVariable Long id) {

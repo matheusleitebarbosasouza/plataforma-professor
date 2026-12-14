@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import plataforma.enums.StatusSubmissao;
+import plataforma.exception.AcessoNegadoException;
 
 @Service
 public class AvaliacaoService {
@@ -31,14 +33,14 @@ public class AvaliacaoService {
         this.llmClient = llmClient;
     }
 
+    @Transactional
     public Avaliacao avaliar(Long submissaoId) {
 
         Submissao submissao = submissoes.buscar(submissaoId);
 
-        if (repo.existsBySubmissaoId(submissaoId)) {
-            throw new IllegalStateException(
-                "Esta submissão já possui avaliação"
-            );
+        var avaliacaoExistente = repo.findBySubmissaoId(submissaoId);
+        if (avaliacaoExistente.isPresent()) {
+            return avaliacaoExistente.get();
         }
 
         Atividade atividade = submissao.atividade;
@@ -46,7 +48,7 @@ public class AvaliacaoService {
         EstrategiaAvaliacao estrategia = atividade.estrategia;
 
         // Reunir LLM padrão e adicionais
-        Set<LLM> modelos = new LinkedHashSet<>();
+        Set<Llm> modelos = new LinkedHashSet<>();
 
         if (atividade.llmPadrao == null) {
             throw new IllegalStateException(
@@ -69,7 +71,7 @@ public class AvaliacaoService {
         List<ResultadoLLM> resultados = new ArrayList<>();
 
         // Todos os modelos devem responder corretamente
-        for (LLM llm : modelos) {
+        for (Llm llm : modelos) {
 
             ResultadoAnaliseLLM resposta =
                 llmClient.analisar(llm, prompt);
@@ -123,14 +125,21 @@ public class AvaliacaoService {
     }
 
     @Transactional(readOnly = true)
-    public Avaliacao buscarPorSubmissao(Long submissaoId) {
+    public Avaliacao consultarResultado(Long submissaoId, Long estudanteId) {
+        Submissao submissao = submissoes.buscar(submissaoId);
 
-        return repo.findBySubmissaoId(submissaoId)
-            .orElseThrow(() ->
-                new IllegalArgumentException(
-                    "Avaliação não encontrada"
-                )
-            );
+        if (estudanteId == null || !submissao.estudante.id.equals(estudanteId)) {
+            throw new AcessoNegadoException("Você não tem permissão para consultar esta submissão.");
+        }
+
+        if (submissao.status != StatusSubmissao.CONCLUIDA) {
+            throw new IllegalStateException("O resultado estará disponível após a conclusão da avaliação. Situação atual: " + submissao.status);
+        }
+
+        return repo.carregarComResultadosPorSubmissaoId(submissaoId)
+            .orElseThrow(() -> new IllegalStateException(
+                "A avaliação foi concluída, mas o resultado ainda não está disponível."
+            ));
     }
 
     private String montarPrompt(
