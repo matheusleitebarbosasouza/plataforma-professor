@@ -1,0 +1,25 @@
+
+package plataforma.service;
+
+import plataforma.entidades.Avaliacao;
+import org.springframework.stereotype.Component;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+
+@Component("maiorNotaStrategy")
+public class MaiorNotaStrategy implements CriterioNota {
+
+    @Override
+    public Optional<Avaliacao> selecionar(
+            List<Avaliacao> avaliacoes) {
+
+        return avaliacoes.stream()
+            .max(Comparator.comparingDouble(
+                a -> a.nota
+            ));
+    }
+}
+
+

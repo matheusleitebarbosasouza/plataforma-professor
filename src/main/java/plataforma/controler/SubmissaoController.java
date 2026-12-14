@@ -41,7 +41,7 @@ public class SubmissaoController {
                 .body(SubmissaoResponse.from(submissao));
     }
 
-    //  - Listar versões
+    
     @GetMapping("/estudante/{estudanteId}/atividade/{atividadeId}")
     public ResponseEntity<List<SubmissaoResponse>> listarVersoes(
             @PathVariable Long estudanteId,
@@ -56,6 +56,7 @@ public class SubmissaoController {
         return ResponseEntity.ok(respostas);
     }
 
+    
 
     // US12 - Reprocessar a mesma submissão quando seu status for FALHA.
     @PostMapping("/{id}/reprocessar")
@@ -74,7 +75,7 @@ public class SubmissaoController {
         return ResponseEntity.ok(submissao.status);
     }
 
-    //  - Consultar histórico de estados
+    
     @GetMapping("/{id}/historico")
     public ResponseEntity<List<HistoricoStatusResponse>> consultarHistorico(
             @PathVariable Long id) {
