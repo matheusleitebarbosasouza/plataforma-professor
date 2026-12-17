@@ -1,5 +1,4 @@
-
-package plataforma.controller;
+package plataforma.controler;
 
 import plataforma.dto.DesempenhoAtividadeResponse;
 import plataforma.dto.DesempenhoEstudanteResponse;
