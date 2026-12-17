@@ -2,6 +2,7 @@ package plataforma.entidades;
 
 import jakarta.persistence.*;
 import plataforma.enums.StatusAtividade;
+
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -9,6 +10,7 @@ import java.util.Set;
 @Entity
 @Table(name = "atividades")
 public class Atividade {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
@@ -51,14 +53,13 @@ public class Atividade {
     public Set<Llm> llmsAdicionais = new HashSet<>();
 
     @ManyToMany
-    @JoinTable(name = "atividade_participante",
+    @JoinTable(
+        name = "atividade_participante",
         joinColumns = @JoinColumn(name = "atividade_id"),
         inverseJoinColumns = @JoinColumn(name = "estudante_id"),
-        uniqueConstraints = @UniqueConstraint(columnNames = {"atividade_id", "estudante_id"}))
+        uniqueConstraints = @UniqueConstraint(
+            columnNames = {"atividade_id", "estudante_id"}
+        )
+    )
     public Set<Estudante> participantes = new HashSet<>();
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    public StatusAtividade status = StatusAtividade.ABERTA;
-}
 }

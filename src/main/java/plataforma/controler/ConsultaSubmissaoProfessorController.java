@@ -1,5 +1,5 @@
 
-package plataforma.controller;
+package plataforma.controler;
 
 import plataforma.dto.*;
 import plataforma.enums.StatusSubmissao;
