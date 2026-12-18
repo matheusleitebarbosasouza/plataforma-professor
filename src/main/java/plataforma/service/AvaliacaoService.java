@@ -22,15 +22,18 @@ public class AvaliacaoService {
     private final AvaliacaoRepository repo;
     private final SubmissaoService submissoes;
     private final LLMClient llmClient;
+    private final RegistroResultadoLLMService registros;
 
     public AvaliacaoService(
             AvaliacaoRepository repo,
             SubmissaoService submissoes,
-            LLMClient llmClient) {
+            LLMClient llmClient,
+            RegistroResultadoLLMService registros) {
 
         this.repo = repo;
         this.submissoes = submissoes;
         this.llmClient = llmClient;
+        this.registros = registros;
     }
 
     @Transactional
