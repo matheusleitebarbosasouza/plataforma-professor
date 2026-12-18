@@ -25,4 +25,7 @@ public class Llm {
     @ManyToOne(optional = false)
     @JoinColumn(name = "professor_id", nullable = false)
     public Professor professor;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    public String chaveApiCriptografada;
 }
